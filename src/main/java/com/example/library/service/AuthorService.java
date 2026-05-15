@@ -1,5 +1,6 @@
 package com.example.library.service;
 
+import com.example.library.dto.AuthorDTO;
 import com.example.library.model.Author;
 import com.example.library.model.Country;
 import com.example.library.repository.AuthorRepository;
@@ -29,21 +30,23 @@ public class AuthorService {
         return authorRepository.findById(id);
     }
 
-    public Author addAuthor(Author author) {
-        author.setCreatedAt(LocalDateTime.now());
-        author.setUpdatedAt(LocalDateTime.now());
-        Country country = countryRepository.findById(author.getCountry().getId())
+    public Author addAuthor(AuthorDTO dto) {
+        Country country = countryRepository.findById(dto.getCountryId())
                 .orElseThrow(() -> new RuntimeException("Country not found"));
+
+        Author author = new Author();
+        author.setName(dto.getName());
+        author.setSurname(dto.getSurname());
         author.setCountry(country);
         return authorRepository.save(author);
     }
 
-    public Optional<Author> updateAuthor(Long id, Author authorData) {
+    public Optional<Author> updateAuthor(Long id, AuthorDTO authorData) {
         return authorRepository.findById(id).map(author -> {
             author.setName(authorData.getName());
             author.setSurname(authorData.getSurname());
             author.setUpdatedAt(LocalDateTime.now());
-            Country country = countryRepository.findById(authorData.getCountry().getId())
+            Country country = countryRepository.findById(authorData.getCountryId())
                     .orElseThrow(() -> new RuntimeException("Country not found"));
             author.setCountry(country);
             return authorRepository.save(author);

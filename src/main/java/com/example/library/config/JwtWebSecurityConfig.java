@@ -88,7 +88,8 @@ public class JwtWebSecurityConfig {
                                 ).permitAll()
                                 .requestMatchers(
                                         "/api/user/me",
-                                        "/api/books/{id}/rent"
+                                        "/api/books/{id}/rent",
+                                        "/api/wishlist/**"
                                 ).hasRole("USER")
                                 .requestMatchers(
                                         "/api/books/add",

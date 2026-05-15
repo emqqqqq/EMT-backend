@@ -89,7 +89,7 @@ public class BookService {
     }
 
     public boolean deleteBook(Long id) {
-        return bookRepository.findById(id).map(book -> {
+        return bookRepository.findByIdAndDeletedFalse(id).map(book -> {
             book.setDeleted(true);
             book.setUpdatedAt(LocalDateTime.now());
             Book saved = bookRepository.save(book);

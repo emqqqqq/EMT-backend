@@ -1,5 +1,5 @@
 package com.example.library.controller;
-
+import com.example.library.dto.AuthorDTO;
 import com.example.library.model.Author;
 import com.example.library.service.AuthorService;
 import org.springframework.http.ResponseEntity;
@@ -30,13 +30,13 @@ public class AuthorController {
     }
 
     @PostMapping
-    public Author add(@RequestBody Author author) {
-        return authorService.addAuthor(author);
+    public Author add(@RequestBody AuthorDTO dto) {
+        return authorService.addAuthor(dto);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Author> update(@PathVariable Long id, @RequestBody Author author) {
-        return authorService.updateAuthor(id, author)
+    public ResponseEntity<Author> update(@PathVariable Long id, @RequestBody AuthorDTO dto) {
+        return authorService.updateAuthor(id, dto)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

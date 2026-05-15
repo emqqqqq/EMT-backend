@@ -1,5 +1,6 @@
 package com.example.library.service;
 
+import com.example.library.dto.CountryDTO;
 import com.example.library.model.Country;
 import com.example.library.repository.CountryRepository;
 import org.springframework.stereotype.Service;
@@ -24,11 +25,15 @@ public class CountryService {
         return countryRepository.findById(id);
     }
 
-    public Country addCountry(Country country) {
+    public Country addCountry(CountryDTO dto) {
+        Country country = new Country();
+        country.setName(dto.getName());
+        country.setContinent(dto.getContinent());
+
         return countryRepository.save(country);
     }
 
-    public Optional<Country> updateCountry(Long id, Country countryData) {
+    public Optional<Country> updateCountry(Long id, CountryDTO countryData) {
         return countryRepository.findById(id).map(country -> {
             country.setName(countryData.getName());
             country.setContinent(countryData.getContinent());

@@ -1,5 +1,6 @@
 package com.example.library.controller;
 
+import com.example.library.dto.CountryDTO;
 import com.example.library.model.Country;
 import com.example.library.service.CountryService;
 import org.springframework.http.ResponseEntity;
@@ -30,12 +31,12 @@ public class CountryController {
     }
 
     @PostMapping
-    public Country add(@RequestBody Country country) {
+    public Country add(@RequestBody CountryDTO country) {
         return countryService.addCountry(country);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Country> update(@PathVariable Long id, @RequestBody Country country) {
+    public ResponseEntity<Country> update(@PathVariable Long id, @RequestBody CountryDTO country) {
         return countryService.updateCountry(id, country)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());

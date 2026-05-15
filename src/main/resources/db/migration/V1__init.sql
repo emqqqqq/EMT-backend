@@ -74,4 +74,10 @@ INSERT INTO book (name, category, author_id, state, available_copies, created_at
 VALUES
 ('The Hobbit', 'FANTASY', 1, 'GOOD', 5, NOW(), NOW()),
 ('1984', 'SCIENCE_FICTION', 2, 'GOOD', 3, NOW(), NOW()),
-('Test Book Bad', 'NOVEL', 1, 'BAD', 1, NOW(), NOW())
+('Test Book Bad', 'NOVEL', 1, 'BAD', 1, NOW(), NOW());
+
+CREATE TABLE wish_list_item (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT,
+    book_id BIGINT
+);
